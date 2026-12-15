@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: grocerflow-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 4h
+      - key: CLIENT_URL
+        sync: false
+      - key: SUPER_ADMIN_1_NAME
+        sync: false
+      - key: SUPER_ADMIN_1_EMAIL
+        sync: false
+      - key: SUPER_ADMIN_1_PASSWORD
+        sync: false
+      - key: SUPER_ADMIN_2_NAME
+        sync: false
+      - key: SUPER_ADMIN_2_EMAIL
+        sync: false
+      - key: SUPER_ADMIN_2_PASSWORD
+        sync: false
